@@ -5,7 +5,7 @@
        data-url="<%= portal_search_path(@portal.slug, params[:locale], format: :json, query: @query) %>">
     <div class="flex flex-col gap-3 p-4 rounded-lg border border-solid border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800">
       <p class="text-sm font-semibold text-slate-800 dark:text-slate-100"><%= I18n.t('public_portal.tindre.title') %></p>
-      <p class="text-base text-slate-700 dark:text-slate-200 whitespace-pre-line" data-tindre-text><%= I18n.t('public_portal.tindre.loading') %></p>
+      <div class="prose dark:prose-invert max-w-none break-words prose-a:underline [&_li>p]:m-0" data-tindre-text><p><%= I18n.t('public_portal.tindre.loading') %></p></div>
       <div class="hidden flex-col gap-1" data-tindre-sources>
         <p class="text-sm font-medium text-slate-600 dark:text-slate-400"><%= I18n.t('public_portal.tindre.sources') %></p>
       </div>
@@ -60,7 +60,7 @@
     .then(function(result) {
       if (result.no_answer || !result.answer) throw new Error('no answer');
 
-      box.querySelector('[data-tindre-text]').textContent = result.answer;
+      box.querySelector('[data-tindre-text]').innerHTML = result.answer_html;
       if (!result.sources.length) return;
 
       const list = box.querySelector('[data-tindre-sources]');

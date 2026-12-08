@@ -18,6 +18,8 @@ module Custom::Public::Api::V1::Portals::SearchController
     result = Tindre::AssistClient.new.call(action: 'search', query: query, locale: params[:locale])
     # Sources become links on a public page, so only web links are passed on.
     sources = Array(result['sources']).select { |source| source['url'].to_s.start_with?('https://', 'http://') }
-    render json: result.slice('answer', 'no_answer').merge('sources' => sources)
+    # Tindre writes markdown; the query is public input that steers the answer, so the HTML is sanitized before the page inserts it.
+    answer_html = helpers.sanitize(ChatwootMarkdownRenderer.new(result['answer'].to_s).render_article)
+    render json: result.slice('answer', 'no_answer').merge('answer_html' => answer_html, 'sources' => sources)
   end
 end
