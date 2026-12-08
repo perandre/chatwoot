@@ -3,7 +3,7 @@
 # Tindre never holds up the article results.
 module Custom::Public::Api::V1::Portals::SearchController
   def self.prepended(base)
-    base.rescue_from Tindre::AssistClient::Error do |error|
+    base.rescue_from Tindre::Client::Error do |error|
       ChatwootExceptionTracker.new(error, account: @portal.account).capture_exception
       head :bad_gateway
     end
@@ -15,11 +15,17 @@ module Custom::Public::Api::V1::Portals::SearchController
     query = params[:query].to_s.strip
     return head :unprocessable_entity if query.blank?
 
-    result = Tindre::AssistClient.new.call(action: 'search', query: query, locale: params[:locale])
+    # One question, no thread, in the reader's language.
+    render json: tindre_answer(Tindre::Client.new.answer(query, locale: params[:locale]))
+  end
+
+  private
+
+  def tindre_answer(result)
     # Sources become links on a public page, so only web links are passed on.
     sources = Array(result['sources']).select { |source| source['url'].to_s.start_with?('https://', 'http://') }
     # Tindre writes markdown; the query is public input that steers the answer, so the HTML is sanitized before the page inserts it.
     answer_html = helpers.sanitize(ChatwootMarkdownRenderer.new(result['answer'].to_s).render_article)
-    render json: result.slice('answer', 'no_answer').merge('answer_html' => answer_html, 'sources' => sources)
+    result.slice('answer', 'no_answer').merge('answer_html' => answer_html, 'sources' => sources)
   end
 end

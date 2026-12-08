@@ -58,6 +58,7 @@ module Chatwoot
     # rubocop:enable Rails/FilePath
     config.paths['app/views'].unshift('custom/app/views')
     config.i18n.load_path += Dir[Rails.root.join('custom/config/locales/*.yml')]
+    config.paths['config/routes'] << 'custom/config/routes'
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration can go into files in config/initializers

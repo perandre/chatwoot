@@ -4,3 +4,10 @@
       title: Svar fra Tindre
       loading: Leter etter et svar…
       sources: Kilder
+  tindre:
+    handoff: Jeg setter deg over til en av mine kolleger. De ser hele samtalen og svarer deg her.
+    no_question: Hei! Hva kan jeg hjelpe deg med?
+    back_to_tindre: Du snakker med Tindre igjen.
+    taken_over: '%{agent} fra kundeservice har tatt over samtalen.'
+    # EU AI Act article 50: people must be told when AI answers them. The chat inbox greeting says so; email auto-replies open with this.
+    ai_notice: _Dette svaret er skrevet automatisk av kunstig intelligens (KI). Svar på denne e-posten hvis du vil snakke med en kundebehandler._

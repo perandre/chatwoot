@@ -8,23 +8,12 @@ module Custom::Captain::AutomationConditionService
   end
 
   def ask(descriptions)
-    answers = Tindre::AssistClient.new.call(
-      action: 'conditions',
-      conversation_key: "#{conversation.account_id}:#{conversation.display_id}",
-      transcript: LlmFormatter::ConversationLlmFormatter.new(conversation).format,
-      conditions: descriptions,
-      latest_message: (latest_message[:text] if message)
-    )['answers']
-    raise ::Captain::AutomationConditionService::Error, 'Tindre returned an invalid response' unless answers.is_a?(Hash)
-
-    answers
-  rescue Tindre::AssistClient::Error => e
+    Tindre::AssistService.new(conversation: conversation).conditions(descriptions, (latest_message[:text] if message))
+  rescue Tindre::Client::Error => e
     raise ::Captain::AutomationConditionService::Error, e.message
   end
 
   def met?(condition, answer)
-    raise ::Captain::AutomationConditionService::Error, 'Tindre returned an incomplete answer' unless [true, false].include?(answer)
-
     condition['filter_operator'] == 'detects' ? answer : !answer
   end
 end

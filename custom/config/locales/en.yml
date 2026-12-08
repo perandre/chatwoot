@@ -4,3 +4,10 @@ en:
       title: Answer from Tindre
       loading: Looking for an answer…
       sources: Sources
+  tindre:
+    handoff: I'm passing you to one of my colleagues. They can see the whole conversation and will reply here.
+    no_question: Hi! How can I help you?
+    back_to_tindre: You're talking to Tindre again.
+    taken_over: '%{agent} from customer service has taken over the conversation.'
+    # EU AI Act article 50: people must be told when AI answers them. The chat inbox greeting says so; email auto-replies open with this.
+    ai_notice: _This reply was written automatically by artificial intelligence (AI). Reply to this email if you want to talk to a person._

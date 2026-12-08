@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="no" class="<%= 'dark' if params[:theme] == 'dark' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tindre</title>
+  <%# The help centre's bundle brings Tailwind; plain mode keeps its page scripts (theme, search, locale redirect) off. %>
+  <script>window.portalConfig = { isPlainLayoutEnabled: 'true' };</script>
+  <%= vite_client_tag %>
+  <%= vite_javascript_tag 'portal' %>
+</head>
+<body class="p-3 text-sm bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+  <header class="flex items-center justify-between mb-3">
+    <h1 class="text-base font-semibold">Tindre i denne samtalen</h1>
+    <button type="button" data-refresh class="px-2 py-1 text-xs rounded-md border border-solid border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">Oppdater</button>
+  </header>
+  <main class="flex flex-col gap-2">
+    <% if @entries.nil? %>
+      <p class="text-slate-500 dark:text-slate-400" data-waiting>Venter på samtalen fra Chatwoot…</p>
+    <% elsif @entries.empty? %>
+      <p class="text-slate-500 dark:text-slate-400">Tindre har ikke gjort noe i denne samtalen ennå.</p>
+    <% end %>
+    <% Array(@entries).each do |entry| %>
+      <article class="flex flex-col gap-1 p-3 rounded-lg border border-solid border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+        <div class="flex justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span class="font-semibold text-slate-800 dark:text-slate-100"><%= Tindre::PanelController::KINDS.fetch(entry['kind'], entry['kind']) %></span>
+          <time><%= Time.zone.parse(entry['at']).in_time_zone('Europe/Oslo').strftime('%d.%m.%Y %H:%M') %></time>
+        </div>
+        <% if entry['question'].present? %><p class="text-slate-500 dark:text-slate-400 whitespace-pre-wrap break-words"><%= entry['question'] %></p><% end %>
+        <% if entry['answer'].present? %><p class="whitespace-pre-wrap break-words"><%= entry['answer'] %></p><% end %>
+        <% if entry['no_answer_reason'] %>
+          <p class="whitespace-pre-wrap">Tindre svarte ikke: <%= Tindre::PanelController::REASONS.fetch(entry['no_answer_reason'], entry['no_answer_reason']) %></p>
+        <% end %>
+        <% if (text = detail(entry)).present? %><p class="whitespace-pre-wrap break-words"><%= text %></p><% end %>
+        <% if entry['sources'].present? %>
+          <ul class="ps-4 list-disc">
+            <% entry['sources'].each do |source| %>
+              <li class="break-words">
+                <% if source['url'].to_s.start_with?('https://', 'http://') %>
+                  <a href="<%= source['url'] %>" target="_blank" rel="noopener" class="text-woot-500 underline"><%= source['title'].presence || source['url'] %></a>
+                <% else %>
+                  <%= source['title'] %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </article>
+    <% end %>
+  </main>
+  <script>
+    // Chatwoot answers 'fetch-info' with the open conversation; the page reloads itself when it shows another one.
+    const params = new URLSearchParams(window.location.search);
+    window.addEventListener('message', event => {
+      let payload;
+      try { payload = JSON.parse(event.data); } catch (e) { return; }
+      if (!payload || payload.event !== 'appContext') return;
+
+      const { conversation, theme } = payload.data;
+      if (params.get('conversation') === String(conversation.id) && params.get('theme') === theme) return;
+
+      params.set('account', conversation.account_id);
+      params.set('conversation', conversation.id);
+      params.set('theme', theme);
+      window.location.replace(`${window.location.pathname}?${params}`);
+    });
+    document.querySelector('[data-refresh]').addEventListener('click', () => window.location.reload());
+    if (window.parent === window) {
+      const waiting = document.querySelector('[data-waiting]');
+      if (waiting) waiting.textContent = 'Åpne panelet fra en samtale i Chatwoot.';
+    } else {
+      window.parent.postMessage('chatwoot-dashboard-app:fetch-info', '*');
+    }
+  </script>
+</body>
+</html>
