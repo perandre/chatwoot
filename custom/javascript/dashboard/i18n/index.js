@@ -18,6 +18,7 @@ const overrides = {
           'Ask Tindre to change the reply, or ask anything else... Press enter to send',
       },
       REPLYBOX: { COPILOT_THINKING: 'Tindre is thinking' },
+      SUGGESTIONS: { SUGGEST: 'Suggest with Tindre' },
     },
   },
   no: {
@@ -35,6 +36,7 @@ const overrides = {
           'Be Tindre endre svaret, eller spør om noe annet... Trykk enter for å sende',
       },
       REPLYBOX: { COPILOT_THINKING: 'Tindre tenker' },
+      SUGGESTIONS: { SUGGEST: 'Foreslå med Tindre' },
     },
   },
 };
