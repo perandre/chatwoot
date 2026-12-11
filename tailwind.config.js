@@ -2,6 +2,7 @@ const { slateDark } = require('@radix-ui/colors');
 import { colors } from './theme/colors';
 import { icons } from './theme/icons';
 import { icons as customIcons } from './custom/theme/icons';
+import { colors as customColors } from './custom/theme/colors';
 const defaultTheme = require('tailwindcss/defaultTheme');
 const plugin = require('tailwindcss/plugin');
 const {
@@ -218,6 +219,7 @@ const tailwindConfig = {
       'modal-backdrop-dark': 'rgba(0, 0, 0, 0.6)',
       current: 'currentColor',
       ...colors,
+      n: { ...colors.n, ...customColors.n },
       body: slateDark.slate7,
     },
     keyframes: {

@@ -1,0 +1,173 @@
+/*
+ * Tindre look for the Chatwoot dashboard: warm neutrals, Tindre's yellow/olive action colour,
+ * Mona Sans, and the content area as an inset rounded panel. It only remaps Chatwoot's colour
+ * variables and nudges a few shell elements; no component is changed.
+ * Colours are taken from tindre.app's own theme tokens (December 2026).
+ * Selectors use html:root / html body.dark (core puts .dark on body) so they win over _next-colors.scss whatever the load order.
+ */
+/* Mona Sans (SIL OFL), self-hosted: the variable font's latin and latin-ext subsets from Google Fonts. */
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/mona-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/mona-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+html:root {
+  /* Tindre light: white cards on cream chrome, olive action */
+  --brand: 101 102 37;
+
+  --slate-1: 252 252 250;
+  --slate-2: 246 245 240;
+  --slate-3: 244 244 239;
+  --slate-4: 238 237 230;
+  --slate-5: 230 229 221;
+  --slate-6: 216 215 204;
+  --slate-7: 200 199 188;
+  --slate-8: 176 175 164;
+  --slate-9: 129 129 119;
+  --slate-10: 118 117 108;
+  --slate-11: 100 98 90;
+  --slate-12: 13 13 13;
+
+  /* Chatwoot's blue accent (active tabs, links, badges) becomes Tindre's olive. */
+  --blue-1: 253 253 247;
+  --blue-2: 250 250 236;
+  --blue-3: 244 245 214;
+  --blue-4: 236 238 194;
+  --blue-5: 227 230 172;
+  --blue-6: 213 216 146;
+  --blue-7: 192 196 112;
+  --blue-8: 163 166 72;
+  --blue-9: 101 102 37;
+  --blue-10: 88 89 30;
+  --blue-11: 85 87 31;
+  --blue-12: 38 39 14;
+  --solid-blue: 236 238 194;
+  /* Agent replies: Tindre's grey-olive "own message" surface. */
+  --solid-iris: 231 232 216;
+
+  --background-color: 246 245 240;
+  --surface-1: 255 255 255;
+  --surface-2: 255 255 255;
+  --border-container: 230 229 221;
+  --border-strong: 216 215 204;
+  --border-weak: 238 237 230;
+  --alpha-1: 216, 215, 204, 0.3;
+  --alpha-2: 129, 129, 119, 0.14;
+}
+
+html body.dark {
+  /* Tindre dark: off-black chrome, slightly lighter panel and cards, pale yellow action */
+  --brand: 229 231 152;
+
+  --slate-1: 16 17 14;
+  --slate-2: 23 23 20;
+  --slate-3: 32 33 30;
+  --slate-4: 39 40 36;
+  --slate-5: 46 46 43;
+  --slate-6: 54 54 50;
+  --slate-7: 66 66 62;
+  --slate-8: 90 91 86;
+  --slate-9: 122 123 119;
+  --slate-10: 134 135 131;
+  --slate-11: 158 158 154;
+  --slate-12: 248 248 248;
+
+  /* Chatwoot's blue accent becomes Tindre's pale yellow. */
+  --blue-1: 20 20 14;
+  --blue-2: 27 28 18;
+  --blue-3: 40 41 24;
+  --blue-4: 50 52 28;
+  --blue-5: 61 63 33;
+  --blue-6: 75 77 40;
+  --blue-7: 96 99 50;
+  --blue-8: 128 131 66;
+  --blue-9: 229 231 152;
+  --blue-10: 238 240 170;
+  --blue-11: 222 225 140;
+  --blue-12: 245 246 210;
+  --solid-blue: 50 52 28;
+  --solid-iris: 47 48 38;
+
+  --background-color: 16 17 14;
+  --surface-1: 23 23 20;
+  --surface-2: 23 23 20;
+  --surface-active: 46 46 43;
+  --solid-1: 23 23 20;
+  --solid-2: 32 33 30;
+  --solid-3: 46 46 43;
+  --solid-active: 54 54 50;
+  --card-color: 32 33 30;
+  --button-color: 39 40 36;
+  --border-container: 255, 255, 255, 0.12;
+  --border-strong: 54 54 50;
+  --border-weak: 39 40 36;
+  --alpha-1: 39, 40, 36, 0.8;
+  --alpha-2: 158, 158, 150, 0.12;
+  --alpha-3: 32, 33, 30, 0.95;
+  --black-alpha-1: 0, 0, 0, 0.35;
+}
+
+/* Mona Sans everywhere Inter was (core sets it with !important on body). */
+html body,
+html body .font-sans,
+html body .font-inter,
+html body .font-interDisplay {
+  font-family:
+    'Mona Sans',
+    -apple-system,
+    system-ui,
+    'Segoe UI',
+    Helvetica,
+    Arial,
+    sans-serif !important;
+}
+
+/*
+ * In dark mode the action colour is pale yellow, so white on it (1.3:1) becomes Tindre's dark text
+ * (13.9:1). Covers core's white-on-brand spots: buttons, unread counts, calendar picks, the unread
+ * pill, wizard steps, primary banners, context-menu hover and checkbox ticks.
+ */
+html body.dark :is(.bg-n-brand, .bg-n-blue-9).text-white,
+html body.dark :is(.bg-n-brand, .bg-n-blue-9) .text-white,
+html body.dark .banner.primary,
+html body.dark .banner.primary a,
+html body.dark .menu.group:hover,
+html body.dark .checked\:bg-n-brand:checked::after {
+  color: rgb(23 23 20);
+}
+
+html body.dark .peer:is(:checked, :indeterminate) ~ svg.stroke-white {
+  stroke: rgb(23 23 20);
+}
+
+/* Shell: borderless sidebar on the chrome colour, content as an inset rounded panel. */
+aside.bg-n-background {
+  border-color: transparent !important;
+}
+
+main.bg-n-surface-1 {
+  height: auto;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  border: 1px solid rgba(var(--border-container));
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+}
+
+[dir='rtl'] main.bg-n-surface-1 {
+  margin: 0.5rem 0 0.5rem 0.5rem;
+}

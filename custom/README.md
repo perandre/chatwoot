@@ -6,9 +6,16 @@ Fork-specific code lives here so merges from upstream Chatwoot stay conflict-fre
 - `config/application.rb` also puts `custom/app/views` first on the view path (a view there replaces the core view with the same path) and loads `custom/config/locales/*.yml` for server-rendered strings.
 - `vite.config.ts` loads `custom/vite-overrides.ts`: a file at `custom/javascript/<path>` replaces `app/javascript/<path>`. To extend instead of copy, the override imports `<same path>?original`.
 - `tailwind.config.js` scans `custom/javascript/**/*.vue` and `custom/app/views/**/*.erb` for classes.
+- `app/javascript/entrypoints/dashboard.js` imports `custom/theme/tindre.css`, and `tailwind.config.js` merges `custom/theme/colors.js` into the `n-*` palette.
 - `config/routes.rb` draws `custom/config/routes/custom.rb` (`config/application.rb` adds that folder to the route paths).
 
 After an upstream merge, check each overridden file against its original for changed props or APIs.
+
+## Tindre look for the dashboard
+
+- `theme/tindre.css`: remaps Chatwoot's colour variables to tindre.app's tokens (warm neutrals in `--slate-*`, the blue accent and `--brand` to Tindre's olive in light mode and pale yellow in dark mode, agent bubbles to Tindre's own-message surface), switches the font to Mona Sans (Google Fonts) and draws the content area as an inset rounded panel. Dashboard only; the widget, portal and login pages keep Chatwoot's look.
+- `theme/colors.js`: makes `n-brand` read `--brand`, falling back to Chatwoot's blue where the theme file is not loaded.
+- After an upstream merge, check `_next-colors.scss` for new or renamed variables, and that `main.bg-n-surface-1` / `aside.bg-n-background` still match the dashboard shell (`Dashboard.vue`, `Sidebar.vue`).
 
 ## Tindre in the reply editor (POC)
 
